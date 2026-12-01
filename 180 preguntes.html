@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>180 Preguntes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #4a4a4a;
+        }
+        .instructions-link {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px;
+            max-width: 900px;
+        }
+        .category-btn {
+            padding: 12px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s;
+        }
+        .cat-memories { background-color: #6c5ce7; }
+        .cat-reconnectar { background-color: #ff6b6b; }
+        .cat-sanar { background-color: #4ecdc4; }
+        .cat-somiar { background-color: #feca57; }
+        .cat-intimitat { background-color: #ff9ff3; }
+        .cat-valors { background-color: #54a0ff; }
+
+        #question-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            display: none;
+            margin-top: 20px;
+        }
+        #new-question-btn {
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #instructions {
+            display: none;
+            max-width: 700px;
+            text-align: left;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>180 Preguntes per a mosatros</h1>
+        <p>Preguntes per a Reconnectar, Sanar i Somiar Junts</p>
+        <div class="instructions-link" id="show-instructions">Com es juga a astò?</div>
+    </header>
+
+   <div id="instructions">
+        <h2>🌿 Instruccions per a un moment només nostre</h2>
+        <p>Benvinguts a este espai. Ara que les xiquetes ja dormen i el món s'ha parat un xic, és el moment de deixar de ser "els pares" per a tornar a ser <strong>"mosatros"</strong>. Astò no és un examen, és un regal que ens fem per a cuidar el que tenim.</p>
+        
+        <h3>Com jugar-hi en carinyo:</h3>
+        <ul>
+            <li><strong>Trieu el vostre clima:</strong> Busqueu un raconet còmode, serviu-vos una copeta de vi o una tila, i deixeu els mòbils lluny. Estem ací per a mirar-nos als ulls.</li>
+            <li><strong>Sense pressa (ni rellotge):</strong> No fa falta contestar-ho tot hui. Una sola pregunta pot portar a una conversació de tota la nit, i astò és el més bonic que ens pot passar.</li>
+            <li><strong>L'escolta és el millor regal:</strong> Quan l'altre parle, escolta en el cor obert, sense pensar en què li vas a contestar o si tens raó. Simplement accepta el que sent.</li>
+            <li><strong>Pausa segura:</strong> Si alguna pregunta "cou" un xic de més o sentiu que encara no és el moment de tocar eixe tema, no passa res de res. Es diu "passem" en un somriure i a l'atra.</li>
+            <li><strong>Cercle de confiança:</strong> Tot el que es xarre ací es queda entre mosatros dos. Són els nostres secrets, els nostres somnis i les nostres vulnerabilitats. És espai sagrat.</li>
+        </ul>
+
+        <blockquote style="font-style: italic; color: #555; border-left: 3px solid #4ecdc4; padding-left: 15px; margin: 20px 0;">
+            "L'objectiu no és solucionar-ho tot en una nit, sinó recordar per què vam decidir caminar junts per este camí."
+        </blockquote>
+
+        <button id="hide-instructions" style="margin-top: 10px; cursor: pointer; padding: 10px 20px; background-color: #4ecdc4; color: white; border: none; border-radius: 5px;">
+            Entès, vinga mañanet/a!
+        </button>
+    </div>
+
+    <div class="category-buttons">
+        <button class="category-btn cat-memories" data-category="memories">Memòries</button>
+        <button class="category-btn cat-reconnectar" data-category="reconnectar">Reconnectar</button>
+        <button class="category-btn cat-sanar" data-category="sanar">Sanar</button>
+        <button class="category-btn cat-somiar" data-category="somiar">Somiar Junts</button>
+        <button class="category-btn cat-intimitat" data-category="intimitat">Intimitat i Suc</button>
+        <button class="category-btn cat-valors" data-category="valors">Valors i Família</button>
+    </div>
+
+    <div id="question-container">
+        <p id="question-text" style="font-size: 20px; line-height: 1.6; margin-bottom: 30px;"></p>
+        <button id="new-question-btn">Atra pregunta</button>
+    </div>
+
+    <script>
+        const questions = {
+            memories: [
+                "Quin va ser el primer detall xicotet que et va fer pensar: 'Xeic, esta persona és diferent'?",
+                "Què recordes del primer dia que mos vam vore que penses que jo he oblidat?",
+                "Quin ha sigut fins ara el teu record preferit de mosatros dos i per què?",
+                "Quin moment fotut vam passar que ara agraeixes haver viscut en mi?",
+                "Quin viatge o escapada nostra penses que va marcar un antes i un después?",
+                "Quin gest meu te va fer sentir especialment cuidat/da en el passat?",
+                "Què va ser el primer que vas contar de mi a la teua colla o a la família?",
+                "Quin record graciós nostre no falla mai per a posar-te de bona gana?",
+                "Quan vas sentir per primera vegada que podies ser tu mateix/a en mi?",
+                "Quina cita o pla improvisat recordes en més carinyo?",
+                "Quina por tenies al principi que el temps t'ha ajudat a soltar?",
+                "Quin malentès del passat mos fa riure ara, però que llavors va ser intens?",
+                "Quin detall meu te va enamorar més: algo físic, una actitud o una frase?",
+                "Quina va ser la primera 'gran conversació' que recordes haver tingut en mi?",
+                "Quin record nostre t'agradaria tornar a viure exactament igual?",
+                "Quina situació complicada vam gestionar de categoria com a equip?",
+                "Quin regalet (sense que fóra car) recordes en més carinyo?",
+                "Quin hàbit teu va canviar des que estem junts i sents que va ser per a millor?",
+                "Quina cançó, lloc o olor te porta de cap a un record de mosatros?",
+                "Què ha sigut el més valent que hem fet junts fins ara?",
+                "Quina xicoteta tradició nostra te mola conservar passe el que passe?",
+                "Quan vas sentir que jo apostava de veritat per la relació?",
+                "Quin moment de ternura recordes especialment de mi, encara que jo no me n'haguera adonat?",
+                "Quin aprenentatge important va eixir d'una crisi que vam passar junts?",
+                "Com descriuries la nostra etapa d'enamorament inicial en tres imatges?",
+                "Quina nit en mi voldries repetir tal qual?",
+                "Què te va sorprendre més de com vam solucionar la primera baralla forta?",
+                "Quin record compartit t'ajuda a reconnectar en mi quan estem un xic distants?",
+                "Quin moment de la vida diària s'ha convertit en un símbol de 'mosatros'?",
+                "Si hagueres de fer un àlbum en deu fotos de la nostra història, quines escenes no podrien faltar?"
+            ],
+            reconnectar: [
+                "Què és el que més m'agrada de tu ara mateix?",
+                "Què m'agradaria fer en tu que fa una eternitat que no fem?",
+                "Quan va ser l'última vegada que vas sentir orgull de la parella que som?",
+                "Com t'has sentit cuidat per mi últimament?",
+                "Què admires més de la meua manera de ser hui en dia?",
+                "Com ha canviat la teua idea de l'amor des que som quatre a casa?",
+                "Què et fa sentir que som un equip de categoria portant la casa i les xiquetes?", // Coma afegida ací
+                "Quina cosa t'agradaria demanar-me hui però te fa por o vergonya fer-ho perquè penses que ja deuries saber apanyar-te tu a soles?",
+                "Si pogueres amollar tot el que tens clavat al coll i parlar sense por a que res canvie entre mosatros, què me diries ara mateix?",
+                "Quin xicotet detall o 'tonteria' podria fer jo hui per a que sentires que no estàs a soles en tot el pes de la logística i les xiquetes?",
+                "Què és el que més et costa contar-me per por a decepcionar-me o a no paréixer perfecte/a? ",
+                "Si mos llevant la 'careta' davant de l'altre, quina part de tu voria que normalment amagues? ",
+                "Quan va ser l'última vegada que vas voler una abraçada o un 'estic ací' i no vas saber com demanar-ho? ",
+                "Quina part de la teua vulnerabilitat et fa més vergonya ensenyar-me? ",
+                "Quina bajanada feies de xicotet/a que t'agradaria tornar a fer en mi per a riure un ratet? ",
+                "Si tornàrem a ser aquells que viatjaven i ho feien tot junts, quina bogeria improvisaríem demà? ",
+                "Quina activitat 'inútil' o artística t'agradaria que féssem junts pel plaer de fluir? ",
+                "En quin moment de la setmana sents que mos ho prenem tot massa en serio i mos fa falta soltar-mos un xic? ",
+                "Digues-me una cosa que admires de com soc com a parella que no tinga res a vore en com cuido a les xiquetes. ",
+                "Què és eixa cosa tan bonica que penses de mi a vegades però que te calles per vergonya o per l'ego? ",
+                "Quan vas sentir l'última vegada que te mirava de veritat, en presència, i no només per a organitzar la logística? ",
+                "Quina qualitat meua et dona més seguretat quan el món de fora es torna massa exigent? ",
+                "Què és el que més trobes a faltar de 'ser tu mateix/a' quan estàs en mi? ",
+                "Com puc ajudar-te a que sentis que les xiquetes i la faena no ocupen tot el teu espai interior? ",
+                "En quins moments sents que te jutjo o te riño en lloc d'escoltar-te i com t'agradaria que reaccionara? ",
+                "Quin xicotet ritual de 'no fer res' podríem crear per a mosatros dos quan les xiquetes ja dormen? ",
+                "Quina 'veritat' sobre el que sents ara mateix te crema per dins i necessites amollar per a poder respirar? ",
+                "Quin tipo de carícia (que no siga sexe) et fa sentir que encara hi ha chispa entre mosatros? ",
+                "Què significa per a tu ara mateix 'fluir' en la nostra intimitat, sense pensar en si és perfecte o no? ",
+                "Si poguérem reformular la nostra relació de zero hui, quines peces noves posaries per a sentir-te més viu/va? "
+            ],
+            sanar: [
+                "Hi ha algun tema que mos fa por traure per no fotre-la?",
+                "Què podria fer jo per a que et sentires més segur/a en la relació?",
+                "Quin perdó mos ha quedat pendent de dir de veritat?",
+                "Com et sents quan ens peguem quatre crits? Què necessites de mi llavors?",
+                "Hi ha alguna espina del passat que encara et fa mal?",
+                "Què és el que més et costa demanar-me?",
+                "En quin moment t'has sentit més a soles gestionant les coses de les xiquetes?",
+                "Com puc ajudar-te millor quan estàs cremat/da o tristoia?",
+                "He fet alguna cosa que t'haja dolgut i t'ho has callat?",
+                "Quina part de com parlem t'agradaria millorar?",
+                "Què t'ajudaria a confiar un xic més en mi?",
+                "Com puc recolzar-te millor en els teus somnis personals?",
+                "Quina actitud meua et fa tancar-te en banda?",
+                "Com et sents de veritat en el repartiment de les faenes i el cuidado de les xiquetes?",
+                "Hi ha alguna necessitat teua que no estiga coberta?",
+                "Què et fa sentir que no t'estic escoltant gens?",
+                "Com et sents quan estem en la meua família o la teua?",
+                "Què és el que més et costa de conviure en mi cada dia?",
+                "Hi ha alguna cosa del passat que voldries haver fet d'atra manera?",
+                "Què et fa sentir que no t'estic valorant com cal?",
+                "Com et sents quan parlem de la pela (diners)?",
+                "Quina part del teu passat m'agradaria que coneguére millor?",
+                "Com t'afecten les meues crítiques quan me passen?",
+                "Què t'agradaria que deixara de fer ja?",
+                "Com podem traure més temps per a mosatros dos sense xiquetes?",
+                "Què et fa sentir que t'estic jutjant?",
+                "Com et sents quan estem en els amics?",
+                "Què t'ajudaria a sentir-te més lliure dins de la parella?",
+                "Com podríem tindre un xic més de paciència l'un en l'altre?"
+            ],
+            somiar: [
+                "On t'agradaria que visquérem quan les xiquetes siguen majors?",
+                "Quin projecte t'agradaria que començàrem junts (que no siga de la casa)?",
+                "Com t'imagines la nostra vellesa?",
+                "Si la pela no fóra un problema, quin viatge faríem mosatros dos?",
+                "Quin viatge en família tenim pendent que et fa més ganes?",
+                "Quin somni tens que encara no hem provat de fer?",
+                "Com t'imagines a les nostres filles d'ací a deu anys?",
+                "Quina cosa t'agradaria que aprenguérem a fer junts?",
+                "Com seria la nostra casa ideal si la poguérem fer de zero?",
+                "Què t'agradaria que haguérem aconseguit d'ací a deu anys?",
+                "Quina classe d'aventura vols viure en mi?",
+                "Com t'agradaria que fóra la nostra jubilació?",
+                "Quin llegat o valors voldries deixar a les nostres filles?",
+                "Quin país vols visitar en mi?",
+                "Què t'agradaria que canviàrem en el nostre dia a dia familiar?",
+                "Com t'imagines que serà la nostra relació quan estiguem a soles de nou?",
+                "Quin somni personal t'agradaria que t'ajudara a complir?",
+                "Quina experiència m'agradaria compartir antes d'acabar l'any?",
+                "Com t'agradaria que fóra el nostre impacte en el món?",
+                "Quin repte vols que superem junts?",
+                "Quina tradició nova t'agradaria que començàrem en les xiquetes?",
+                "Com vols que siga el nostre temps lliure en el futur?",
+                "Quin llibre o pel·lícula m'agradaria que visquérem?",
+                "Què t'agradaria que celebràrem de categoria?",
+                "Com t'agradaria que evolucionàrem junts?",
+                "Quin somni boig t'agradaria que intentàrem?",
+                "Com t'agradaria que fóra la nostra relació en la natura?",
+                "Quin projecte creatiu t'agradaria fer en mi?",
+                "Com t'agradaria que fóra el nostre cercle d'amics?",
+                "Quina fita important m'agradaria que aconseguírem?"
+            ],
+            intimitat: [
+                "Què és el que més m'agrada del meu cos després d'estos anys?",
+                "Com et sents més connectat/da físicament en mi?",
+                "Quina és la teua fantasia que encara no m'has amollat?",
+                "Què et fa sentir realment desitjat/da per mi?",
+                "Com t'agradaria que fóra la nostra vida sexual d'ací a un any?",
+                "Quina part de la teua cara m'agrada més besar?",
+                "Què et fa sentir més passió?",
+                "Quina és la teua manera preferida de rebre carinyo?",
+                "Com podem traure més moments d'intimitat a soles?",
+                "Què és el que més t'encén de mi?",
+                "Quina ha sigut la nostra millor nit (o escapada) d'estos últims temps?",
+                "Com t'agradaria que fóra el nostre rotllo romàntic ara?",
+                "Quina carícia meua és la que més t'agrada?",
+                "Què t'agradaria que provàrem en el llit?",
+                "Com et sents en la freqüència en què ho fem?",
+                "Quina és la roba que més m'agrada que et poses?",
+                "Què et fa sentir vulnerable i sexy a la vegada?",
+                "Com podem millorar la connexió mentre estem a l'asumpte?",
+                "Quina és la millor hora per a buscar un momentet de parella?",
+                "Què t'agradaria que canviàrem en la nostra intimitat?",
+                "Quin és el millor lloc on ho hem fet fora de casa?",
+                "Què et fa sentir més volgut/da después d'estar junts?",
+                "Quina és la teua manera preferida de seduir-me?",
+                "Com t'agradaria que fóra el pròxim cap de setmana romàntic (sense xiquetes)?",
+                "Què és el que més seguretat et dona en la intimitat?",
+                "Com t'agradaria que fóra el nostre llenguatge eròtic?",
+                "Quina és la teua fantasia més romàntica?",
+                "Com t'agradaria que m'acostara a tu?",
+                "Quina és la millor sorpresa eròtica que m'has pegat?",
+                "Què t'agradaria que celebràrem en intimitat?"
+            ],
+            valors: [
+                "Què és el que més valores de la nostra família de quatre?",
+                "Quin valor vols ensenyar-los sí o sí a les nostres filles?",
+                "Què significa per a tu la lleialtat en mosatros?",
+                "Com t'agradaria que fóra la nostra part espiritual?",
+                "Què és el que més t'agrada de com eduquem a les xiquetes?",
+                "Com podem ser més solidaris com a parella?",
+                "Què significa per a tu la llibertat dins de la relació?",
+                "Quin valor penses que és el pilar de tot astò?",
+                "Com t'agradaria que gestionàrem la pela per al futur de les filles?",
+                "Què significa per a tu ser feliços en parella?",
+                "Com podem cuidar millor el nostre entorn?",
+                "Què és el que més t'agrada dels valors que compartim?",
+                "Quin valor t'agradaria que treballàrem més en casa?",
+                "Com m'agradaria que fóra el nostre creixement personal?",
+                "Què significa per a tu el respecte de veritat?",
+                "Com podem ser més coherents en el que pensem?",
+                "Quina és la teua idea de justícia en la relació?",
+                "Com t'agradaria que aprenguérem coses noves junts?",
+                "Què significa per a tu anar sempre en la veritat per davant?",
+                "Com podem ser més agraïts l'un en l'altre?",
+                "Quina és la teua visió de l'èxit familiar?",
+                "Com m'agradaria que fóra la nostra relació en la salut?",
+                "Què significa per a tu la compassió?",
+                "Com podem ser més creatius en el dia a dia en les xiquetes?",
+                "Què penses de l'amistat dins de la parella?",
+                "Com m'agradaria que fóra el nostre descans?",
+                "Què significa per a tu ser autèntic en la parella?",
+                "Com podem ser més forts quan venen mal dades?",
+                "Quina classe de futur vols per a les nostres filles?"
+            ]
+        };
+
+        let currentCategory = null;
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCategory = btn.dataset.category;
+                showRandomQuestion();
+                document.getElementById('question-container').style.display = 'block';
+            });
+        });
+
+        document.getElementById('new-question-btn').addEventListener('click', showRandomQuestion);
+
+        function showRandomQuestion() {
+            if (currentCategory) {
+                const categoryQuestions = questions[currentCategory];
+                const randomIndex = Math.floor(Math.random() * categoryQuestions.length);
+                document.getElementById('question-text').textContent = categoryQuestions[randomIndex];
+            }
+        }
+
+        document.getElementById('show-instructions').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('instructions').style.display = 'block';
+            document.querySelector('.category-buttons').style.display = 'none';
+            document.getElementById('question-container').style.display = 'none';
+        });
+
+        document.getElementById('hide-instructions').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('instructions').style.display = 'none';
+            document.querySelector('.category-buttons').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
